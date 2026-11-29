@@ -8,23 +8,67 @@ github: private
 
 ## CONTEXT
 
-This processor design was completed for my *capstone* project. A successful project meant designing, building, and  synthesizing a sufficently performant OoO (out-of-order) processor. 
+This processor design was completed for my computer architecture capstone project at the University of Michigan (EECS 472). 
+A successful project meant designing, building, and synthesizing a sufficiently performant OoO (out-of-order) processor. 
 
-## DESIGN
+What does it *mean* to design/build/synthesize a processor? Well, in the words of Morpheus: you take the blue pill (description below), the story ends. 
+You wake up in your bed and believe whatever you want to. You take the red pill ([Wikipedia](https://en.wikipedia.org/wiki/Integrated_circuit_design)), you stay in Wonderland, and I(wiki) show(s)
+you how deep the rabbit hole goes.
 
-The core was inspired by the MIPS-R10K architecture, and thus we conceptually split our core into a front, middle, and back end such that the middle end housed the canon structures found in the R10K.
+No, but seriously, what it means is to essentially write code (SystemVerilog) that precisely describes physical hardware structures. 
+Then a fancy compiler (logic synthesizer) elaborates the coded design into a gate-level netlist. At this point in the design flow, you 
+essentially have a *virtual* processor that can be simulated as such. For this project, this is where we stop, and the steps required 
+to progress to a physical chip require adjacent domains of expertise. 
 
-<OooPipeline>condensed high level diagram - instructions flow top to bottom then left to right</OooPipeline>
+## PROCESS
+
+We began the project with a functional, fully pipelined, in-order RISC-V processor provided by the course staff. This meant we did not 
+have to write logic for the RISC-V ISA decoder, functional units, or memory system. From here, we began with the core logic for the 
+canon R10K structures, such as the reorder buffer, reservation station, map table, and free list. These structures are what enable 
+the processor to run OoO. Using custom testbenches, we could simulate the design along the way to ensure each logic module worked as intended. 
+Then we repeated the described workflow in a similar fashion, mapping out modules in the high level design, implementing, integrating, and then testing 
+until the processor was complete and sufficiently performant. 
+
+## HIGH LEVEL DESIGN
+
+The core was inspired by the MIPS-R10K architecture, and thus we conceptually split our core into a front, middle, and back end such that the middle end housed the canon structures found in the R10K. 
+Below is a diagram of the architecture we originally proposed. The final version of our processsor deviates slighly from this design, but not by much.
+
+
+<OooPipeline>high level diagram: instructions flow left to right </OooPipeline>
+
+## FEATURES
+
+An outline of all the features of our final processor design is as follows:
+
+| feature | details |
+|---|---|
+| **2-way superscalar** | fetch, dispatch, issue, complete, and retire up to 2 instructions per cycle |
+| **R10K core** | 32-entry ROB, 16-entry RS, map table, free list, and 64 physical registers |
+| **Early branch recovery** | mispredicts recover in execute from a 4-entry branch stack, without waiting for the ROB head |
+| **Early tag broadcast** | tags go out on the CDB during execute, so dependent instructions issue back-to-back |
+| **Tournament branch predictor** | bimodal + gshare (8-bit history) with a chooser, plus a 16-entry BTB and an 8-entry RAS |
+| **Instruction prefetcher** | prefetches up to 8 lines ahead of fetch |
+| **Non-blocking D$** | 4 MSHRs and a 4-entry load queue, so loads can hit under a miss |
+| **Store-to-load forwarding** | from an 8-entry store queue |
+| **Caches** | 256 B direct-mapped I$ and D$ (write-through) |
+| **Functional units** | 2 ALUs, a 4-stage pipelined multiplier, a branch unit, and a memory address unit |
 
 ## Results
 
-<dl>
-  <dt>clock period</dt>
-  <dd>1.70 ns <span class="note">≈ 588 MHz</span></dd>
-  <dt>CPI</dt>
-  <dd>1.10</dd>
-  <dt>TPI</dt>
-  <dd>1.87 ns <span class="note">= 1.10 CPI × 1.70 ns</span></dd>
-  <dt>process</dt>
-  <dd>7nm</dd>
-</dl>
+This section will detail some metrics on how the more complex features improved our processor as well as the overall performance metrics.
+
+<OooFeatureValue>geomean CPI increase over the final design (1.33) when each feature is turned off, across 23 benchmarks</OooFeatureValue>
+
+
+| metric | value |
+|---|---|
+| **clock period** | 1.70 ns (≈ 588 MHz) |
+| **CPI** | 1.10 |
+| **TPI** | 1.87 ns (= 1.10 CPI × 1.70 ns) |
+| **process** | 7nm |
+
+<footer class="colophon">
+  <p class="colophon-team">Thanks! @HEADTH(e)ROB</p>
+  <p>group 5 was here</p>
+</footer>

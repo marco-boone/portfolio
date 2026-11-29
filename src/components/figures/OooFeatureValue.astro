@@ -1,0 +1,64 @@
+---
+// OoO CPU: how much worse geomean CPI gets when each advanced feature is turned off.
+// Data: ~/UM/472/profiling/results/summary_by_config.csv (geomean_vs_shipped).
+// Caption comes from the text between the tags in the .mdx file.
+
+const data = [
+  { name: "instruction prefetch", pct: 81.8, off: "no prefetch", cpi: 2.415 },
+  { name: "non-blocking D$ + LQ", pct: 68.7, off: "blocking loads", cpi: 2.241 },
+  { name: "tournament predictor", pct: 27.5, off: "always not-taken", cpi: 1.694 },
+  { name: "2-way superscalar", pct: 20.9, off: "1-wide", cpi: 1.606 },
+  { name: "early tag broadcast", pct: 11.5, off: "tag at CDB time", cpi: 1.482 },
+  { name: "store-to-load fwd", pct: 8.0, off: "loads wait for store retire", cpi: 1.435 },
+  { name: "early branch recovery", pct: 6.6, off: "recover at ROB head", cpi: 1.416 },
+];
+
+const W = 520;
+const labelW = 190;
+const barMax = W - labelW - 60;
+const rowH = 26;
+const barH = 14;
+const top = 8;
+const max = 90;
+const x = (v: number) => labelW + (v / max) * barMax;
+const H = top + data.length * rowH + 22;
+const ticks = [0, 30, 60, 90];
+---
+
+<figure>
+  <svg viewBox={`0 0 ${W} ${H}`} class="w-full h-auto" role="img" aria-label="Bar chart: geomean CPI increase when each feature is turned off">
+    {
+      ticks.map((t) => (
+        <g>
+          <line x1={x(t)} y1={top - 4} x2={x(t)} y2={top + data.length * rowH} class="stroke-surface1" stroke-width="1" />
+          <text x={x(t)} y={H - 4} text-anchor="middle" font-size="11" class="fill-overlay2">
+            +{t}%
+          </text>
+        </g>
+      ))
+    }
+    {
+      data.map((d, i) => {
+        const y = top + i * rowH;
+        const w = x(d.pct) - x(0);
+        return (
+          <g class="group">
+            <title>{`${d.name} off (${d.off}): geomean CPI ${d.cpi.toFixed(3)} vs 1.329, +${d.pct}%`}</title>
+            <rect x="0" y={y} width={W} height={rowH} fill="transparent" />
+            <text x={labelW - 10} y={y + rowH / 2} text-anchor="end" dominant-baseline="central" font-size="12" class="fill-subtext1">
+              {d.name}
+            </text>
+            <path
+              d={`M${x(0)},${y + (rowH - barH) / 2} h${w - 4} a4,4 0 0 1 4,4 v${barH - 8} a4,4 0 0 1 -4,4 h${-(w - 4)} z`}
+              class="fill-blue opacity-85 transition-opacity group-hover:opacity-100"
+            />
+            <text x={x(d.pct) + 6} y={y + rowH / 2} dominant-baseline="central" font-size="12" class="fill-text">
+              +{d.pct}%
+            </text>
+          </g>
+        );
+      })
+    }
+  </svg>
+  {Astro.slots.has("default") && <figcaption><slot /></figcaption>}
+</figure>

@@ -47,7 +47,7 @@
 }
 
 .project-body > h2 {
-  @apply section-label mt-10 mb-3;
+  @apply section-label mt-10 mb-3 text-blue;
 }
 
 .project-body > h3 {
@@ -130,6 +130,11 @@
   @apply border-b border-surface0 py-1.5 pr-3 text-subtext0 align-top;
 }
 
+/* Keep short first-column labels (feature names, configs) on one line */
+.project-body td:first-child {
+  @apply sm:whitespace-nowrap;
+}
+
 .project-body figcaption {
   @apply text-subtext0 text-xs leading-relaxed;
 }
@@ -140,4 +145,71 @@
 
 .project-body svg text {
   font-family: inherit;
+}
+
+/* Appendix notes: write `R10K[^1]` inline and `[^1]: text` anywhere in the .mdx.
+   Numbering follows the order of first reference, so labels can also be words ([^r10k]). */
+.project-body sup:has(> a[data-footnote-ref]) {
+  @apply align-super text-[0.7em] leading-none;
+}
+
+.project-body a[data-footnote-ref] {
+  @apply text-blue no-underline hover:text-lavender;
+}
+
+.project-body a[data-footnote-ref]::before {
+  content: "[";
+}
+
+.project-body a[data-footnote-ref]::after {
+  content: "]";
+}
+
+.project-body section.footnotes {
+  @apply mt-12 border-t border-surface1 pt-6;
+}
+
+.project-body section.footnotes h2 {
+  @apply section-label mb-3 text-blue;
+}
+
+.project-body section.footnotes ol {
+  @apply list-none pl-0 gap-2;
+  counter-reset: fn;
+}
+
+.project-body section.footnotes li {
+  @apply relative pl-10 text-xs;
+  counter-increment: fn;
+}
+
+.project-body section.footnotes li::before {
+  @apply absolute left-0 text-blue;
+  content: "[" counter(fn) "]:";
+}
+
+.project-body section.footnotes li p {
+  @apply inline text-subtext0;
+}
+
+.project-body a[data-footnote-backref] {
+  @apply ml-1 text-overlay2 no-underline hover:text-blue;
+}
+
+/* Keep jumped-to notes and refs from landing flush against the top edge */
+.project-body [id^="user-content-fn"] {
+  scroll-margin-top: 2rem;
+}
+
+/* Small sign-off at the end of a project page: <footer class="colophon"> in the .mdx */
+.project-body footer.colophon {
+  @apply mt-16 border-t border-surface1 pt-4 flex flex-col gap-0.5;
+}
+
+.project-body footer.colophon p {
+  @apply text-xs text-overlay2;
+}
+
+.project-body footer.colophon p.colophon-team {
+  @apply text-subtext1 font-bold tracking-widest;
 }
