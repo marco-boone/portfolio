@@ -32,7 +32,7 @@ until the processor was complete and sufficiently performant.
 ## HIGH LEVEL DESIGN
 
 The core was inspired by the MIPS-R10K architecture, and thus we conceptually split our core into a front, middle, and back end such that the middle end housed the canon structures found in the R10K. 
-Below is a diagram of the architecture we originally proposed. The final version of our processsor deviates slighly from this design, but not by much.
+Below is a diagram of the architecture we originally proposed. The final version of our processor deviates slightly from this design, but not by much.
 
 
 <OooPipeline>high level diagram: instructions flow left to right </OooPipeline>
@@ -64,7 +64,8 @@ This section will detail some metrics on how the more complex features improved 
 | metric | value |
 |---|---|
 | **clock period** | 1.70 ns (≈ 588 MHz) |
-| **CPI** | 1.10 |
+| **weighted CPI** | 1.10 |
+| **geomean CPI** | 1.33 |
 | **TPI** | 1.87 ns (= 1.10 CPI × 1.70 ns) |
 | **process** | 7nm |
 
