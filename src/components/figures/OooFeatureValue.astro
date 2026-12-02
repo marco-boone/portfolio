@@ -1,16 +1,21 @@
 ---
 // OoO CPU: how much worse geomean CPI gets when each advanced feature is turned off.
-// Data: ~/UM/472/profiling/results/summary_by_config.csv (geomean_vs_shipped).
+// Data: ~/UM/472/pfinal_472-f26.group5/profiling/results/summary_by_config.csv
+// (geomean_vs_shipped; shipped = LQ 8 design, geomean CPI 1.2190, 23 benchmarks, 1700 ps).
 // Caption comes from the text between the tags in the .mdx file.
 
+const shipped = 1.219;
 const data = [
-  { name: "instruction prefetch", pct: 81.8, off: "no prefetch", cpi: 2.415 },
-  { name: "non-blocking D$ + LQ", pct: 68.7, off: "blocking loads", cpi: 2.241 },
-  { name: "tournament predictor", pct: 27.5, off: "always not-taken", cpi: 1.694 },
-  { name: "2-way superscalar", pct: 20.9, off: "1-wide", cpi: 1.606 },
-  { name: "early tag broadcast", pct: 11.5, off: "tag at CDB time", cpi: 1.482 },
-  { name: "store-to-load fwd", pct: 8.0, off: "loads wait for store retire", cpi: 1.435 },
-  { name: "early branch recovery", pct: 6.6, off: "recover at ROB head", cpi: 1.416 },
+  { name: "instruction prefetch", pct: 90.4, off: "no prefetch", cpi: 2.3205 },
+  { name: "non-blocking D$ + LQ", pct: 70.4, off: "blocking loads", cpi: 2.0769 },
+  { name: "tournament predictor", pct: 27.1, off: "always not-taken", cpi: 1.5492 },
+  { name: "2-way superscalar", pct: 18.0, off: "1-wide", cpi: 1.438 },
+  { name: "early tag broadcast", pct: 17.8, off: "tag at CDB time", cpi: 1.4364 },
+  { name: "store-to-load fwd", pct: 7.4, off: "loads wait for store retire", cpi: 1.3094 },
+  { name: "early branch recovery", pct: 6.3, off: "recover at ROB head", cpi: 1.2954 },
+  { name: "early load wakeup", pct: 3.7, off: "3-cycle load-to-use", cpi: 1.2636 },
+  { name: "oldest-first select", pct: 2.2, off: "highest-index select", cpi: 1.2461 },
+  { name: "2-way D$", pct: 2.1, off: "direct-mapped D$", cpi: 1.2449 },
 ];
 
 const W = 520;
@@ -19,10 +24,10 @@ const barMax = W - labelW - 60;
 const rowH = 26;
 const barH = 14;
 const top = 8;
-const max = 90;
+const max = 100;
 const x = (v: number) => labelW + (v / max) * barMax;
 const H = top + data.length * rowH + 22;
-const ticks = [0, 30, 60, 90];
+const ticks = [0, 25, 50, 75, 100];
 ---
 
 <figure>
@@ -43,7 +48,7 @@ const ticks = [0, 30, 60, 90];
         const w = x(d.pct) - x(0);
         return (
           <g class="group">
-            <title>{`${d.name} off (${d.off}): geomean CPI ${d.cpi.toFixed(3)} vs 1.329, +${d.pct}%`}</title>
+            <title>{`${d.name} off (${d.off}): geomean CPI ${d.cpi.toFixed(3)} vs ${shipped.toFixed(3)}, +${d.pct.toFixed(1)}%`}</title>
             <rect x="0" y={y} width={W} height={rowH} fill="transparent" />
             <text x={labelW - 10} y={y + rowH / 2} text-anchor="end" dominant-baseline="central" font-size="12" class="fill-subtext1">
               {d.name}
@@ -53,7 +58,7 @@ const ticks = [0, 30, 60, 90];
               class="fill-blue opacity-85 transition-opacity group-hover:opacity-100"
             />
             <text x={x(d.pct) + 6} y={y + rowH / 2} dominant-baseline="central" font-size="12" class="fill-text">
-              +{d.pct}%
+              +{d.pct.toFixed(1)}%
             </text>
           </g>
         );

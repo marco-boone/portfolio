@@ -32,10 +32,10 @@ until the processor was complete and sufficiently performant.
 ## HIGH LEVEL DESIGN
 
 The core was inspired by the MIPS-R10K architecture, and thus we conceptually split our core into a front, middle, and back end such that the middle end housed the canon structures found in the R10K. 
-Below is a diagram of the architecture we originally proposed. The final version of our processor deviates slightly from this design, but not by much.
+Below is a diagram of our final architecture, which deviates slightly from the one we originally proposed, but not by much.
 
 
-<OooPipeline>high level diagram: instructions flow left to right </OooPipeline>
+<OooPipeline>high level diagram: instructions flow top to bottom </OooPipeline>
 
 ## FEATURES
 
@@ -44,29 +44,31 @@ An outline of all the features of our final processor design is as follows:
 | feature | details |
 |---|---|
 | **2-way superscalar** | fetch, dispatch, issue, complete, and retire up to 2 instructions per cycle |
-| **R10K core** | 32-entry ROB, 16-entry RS, map table, free list, and 64 physical registers |
+| **R10K core** | 32-entry ROB, 8-entry RS, map table, free list, and 64 physical registers |
 | **Early branch recovery** | mispredicts recover in execute from a 4-entry branch stack, without waiting for the ROB head |
 | **Early tag broadcast** | tags go out on the CDB during execute, so dependent instructions issue back-to-back |
+| **Early load wakeup** | load-queue hits wake dependents a cycle early, for a 2-cycle load-to-use |
+| **Oldest-first issue** | the RS picks the oldest ready instructions first, using an age matrix |
 | **Tournament branch predictor** | bimodal + gshare (8-bit history) with a chooser, plus a 16-entry BTB and an 8-entry RAS |
 | **Instruction prefetcher** | prefetches up to 8 lines ahead of fetch |
-| **Non-blocking D$** | 4 MSHRs and a 4-entry load queue, so loads can hit under a miss |
+| **Non-blocking D$** | 4 MSHRs and an 8-entry load queue, so loads can hit under a miss |
 | **Store-to-load forwarding** | from an 8-entry store queue |
-| **Caches** | 256 B direct-mapped I$ and D$ (write-through) |
+| **Caches** | 256 B direct-mapped I$ and 2-way set-associative D$ (write-through) |
 | **Functional units** | 2 ALUs, a 4-stage pipelined multiplier, a branch unit, and a memory address unit |
 
 ## Results
 
 This section will detail some metrics on how the more complex features improved our processor as well as the overall performance metrics.
 
-<OooFeatureValue>geomean CPI increase over the final design (1.33) when each feature is turned off, across 23 benchmarks</OooFeatureValue>
+<OooFeatureValue>geomean CPI increase over the final design (1.22) when each feature is turned off, across 23 benchmarks</OooFeatureValue>
 
 
 | metric | value |
 |---|---|
 | **clock period** | 1.70 ns (≈ 588 MHz) |
-| **weighted CPI** | 1.10 |
-| **geomean CPI** | 1.33 |
-| **TPI** | 1.87 ns (= 1.10 CPI × 1.70 ns) |
+| **weighted CPI** | 0.99 |
+| **geomean CPI** | 1.22 |
+| **TPI** | 1.68 ns (= 0.99 CPI × 1.70 ns) |
 | **process** | 7nm |
 
 <footer class="colophon">
