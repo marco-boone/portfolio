@@ -1,0 +1,600 @@
+---
+// OnlyPropFirms homepage concept v2: "DROP" (streetwear drop × editorial print)
+import { deals, plans, shows, articles, stats, CODE, YT, SITE, dealUrl, money, clock } from "../data/opf";
+const names = deals.map((d) => d.firm);
+const [hero, ...rest] = deals;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>OnlyPropFirms: every prop firm, one code (concept v2)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anybody:ital,wdth,wght@0,50..150,300..900;1,50..150,300..900&family=Instrument+Sans:wght@400..700&family=Instrument+Serif:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <button class="promo" data-copy={CODE}>
+      <span class="idle"><b>Apex is 90% off</b> with code <u>{CODE}</u>. Tap to copy</span>
+      <span class="done">Code {CODE} copied. Go get it</span>
+      <span class="promo-t">resets in <b class="reset">--:--:--</b></span>
+    </button>
+
+    <header class="head">
+      <a href="#top" class="logo" aria-label="OnlyPropFirms home"><span>OPF</span></a>
+      <nav class="nav">
+        <a href="#drop">The drop</a><a href="#ranked">Compare</a><a href="#lineup">Live</a><a href="#read">Learn</a><a href={SITE}>Shop</a>
+      </nav>
+      <div class="head-r">
+        <a href={`${SITE}/login/`} class="signin">Sign in</a>
+        <a href="#quiz" class="pill">Find my firm</a>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-meta">
+          <span>Vol. 26 / Winter drop</span>
+          <span>{stats.firms} firms · {stats.plans} plans · {stats.deals} live deals</span>
+          <span>Run by Patrick Wieland</span>
+        </div>
+        <h1>
+          <span class="h-a">Every prop</span>
+          <span class="h-b">firm<i>.</i></span>
+          <span class="h-c">One code<i>.</i></span>
+        </h1>
+        <button class="sticker" data-copy={CODE} aria-label={`Copy code ${CODE}`}>
+          <svg viewBox="0 0 200 200" aria-hidden="true">
+            <defs><path id="circ" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" /></defs>
+            <text><textPath href="#circ">USE CODE PW ✶ SAVE UP TO 90% ✶ EVERY FIRM ✶ </textPath></text>
+          </svg>
+          <b><span class="idle">{CODE}</span><span class="done">✓</span></b>
+        </button>
+        <div class="hero-foot">
+          <p class="lede">
+            Compared, ranked and <em>actually discounted</em> by the guys who trade it live every weekday at 9am.
+            Find your firm, copy the code, keep the money.
+          </p>
+          <div class="ctas">
+            <a href="#drop" class="btn red">Shop the drop ↓</a>
+            <a href="#quiz" class="btn line">10-second quiz</a>
+          </div>
+        </div>
+      </section>
+
+      <div class="tapes" aria-hidden="true">
+        <div class="tape t1"><div class="tape-in">{[...names, ...names].map((n) => <span>{n}<i>✶</i></span>)}</div></div>
+        <div class="tape t2"><div class="tape-in">{[...Array(8)].map(() => <span>Code PW<i>✶</i>Up to 90% off<i>✶</i></span>)}</div></div>
+      </div>
+
+      <section class="drop" id="drop">
+        <header class="sec-head">
+          <h2>The drop</h2>
+          <p class="sec-sub"><em>Ten deals. One code.</em> Resets in <b class="reset">--:--:--</b> ET</p>
+        </header>
+        <div class="grid">
+          <article class="card hero-card">
+            <span class="no">No. 01</span>
+            <span class="stamp">{hero.tag}</span>
+            <p class="big"><span>{hero.off}</span><small>%<br />off</small></p>
+            <div class="card-b">
+              <h3>{hero.firm}</h3>
+              <p>{hero.note}. The biggest discount on the board, by a mile.</p>
+              <div class="card-act">
+                <button data-copy={CODE} class="copy"><span class="idle">Copy {CODE}</span><span class="done">Copied ✓</span></button>
+                <a href={dealUrl(hero.slug)}>Shop →</a>
+              </div>
+            </div>
+          </article>
+          {rest.map((d, i) => (
+            <article class="card" style={`--r:${((i * 37) % 5) - 2}deg`}>
+              <span class="no">No. {String(i + 2).padStart(2, "0")}</span>
+              {d.tag && <span class="stamp">{d.tag}</span>}
+              <p class="big"><span>{d.off}</span><small>%<br />off</small></p>
+              <h3>{d.firm}</h3>
+              <p>{d.note}</p>
+              <div class="card-act">
+                <button data-copy={CODE} class="copy"><span class="idle">Copy {CODE}</span><span class="done">Copied ✓</span></button>
+                <a href={dealUrl(d.slug)}>Shop →</a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="lineup" id="lineup">
+        <header class="sec-head inv">
+          <h2>The lineup</h2>
+          <p class="sec-sub"><em>Live on YouTube,</em> all times ET</p>
+        </header>
+        <ol class="shows">
+          {shows.map((s) => (
+            <li data-show={s.id}>
+              <a href={YT} target="_blank" rel="noopener">
+                <span class="time">{clock(s.start)}</span>
+                <span class="who">
+                  <b>{s.name}</b>
+                  <em>with {s.host}</em>
+                </span>
+                <span class="days">{s.dayLabel}</span>
+                <span class="state" />
+              </a>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section class="ranked" id="ranked">
+        <header class="sec-head">
+          <h2>Cheapest way in</h2>
+          <p class="sec-sub"><em>$50K futures,</em> ranked your way</p>
+        </header>
+        <div class="chips" role="tablist" aria-label="Rank by">
+          <button role="tab" data-mode="cost" aria-selected="true">Cheapest</button>
+          <button role="tab" data-mode="pay" aria-selected="false">Paid fastest</button>
+          <button role="tab" data-mode="dd" aria-selected="false">Most room</button>
+        </div>
+        <ol class="rank" id="rank" data-mode="cost">
+          {plans.map((p) => (
+            <li data-cost={p.cost} data-pay={p.payoutDays} data-dd={p.dd}>
+              <span class="pos">#</span>
+              <span class="nm"><b>{p.firm}</b><em>{p.plan}</em></span>
+              <span class="key">
+                <span class="k-cost">{money(p.cost)}</span>
+                <span class="k-pay">{p.payoutDays}<small>{p.payoutDays === 1 ? "day" : "days"}</small></span>
+                <span class="k-dd">{money(p.dd)}</span>
+              </span>
+              <span class="specs">
+                <span>{money(p.cost)} in</span><span>{money(p.dd)} {p.ddType.toLowerCase()}</span><span>{money(p.target)} target</span><span>paid in {p.payoutDays}d</span><span class="off">{p.off}% off</span>
+              </span>
+            </li>
+          ))}
+        </ol>
+        <p class="fine">Lowest entry fee plus activation at this size. Rules change, so check the plan page before you buy.</p>
+      </section>
+
+      <section class="quiz" id="quiz">
+        <div class="quiz-in">
+          <p class="q-k">Firm finder</p>
+          <h2>Don't know where<br />to start<i>?</i></h2>
+          <p class="q-sub"><em>Two questions. Ten seconds.</em></p>
+          <div class="steps" id="steps">
+            <fieldset data-step="1">
+              <legend><span>01</span> How do you trade?</legend>
+              <button data-v="intraday">I scalp intraday</button>
+              <button data-v="eod">I hold to the close</button>
+              <button data-v="any">No idea yet</button>
+            </fieldset>
+            <fieldset data-step="2" disabled>
+              <legend><span>02</span> What matters most?</legend>
+              <button data-v="cheap">Cheapest way in</button>
+              <button data-v="fast">Getting paid fast</button>
+              <button data-v="room">Room to breathe</button>
+            </fieldset>
+          </div>
+          <div class="result" id="result" hidden>
+            <p class="r-k">Your firm</p>
+            <p class="r-name" id="r-name"></p>
+            <p class="r-spec" id="r-spec"></p>
+            <div class="r-act">
+              <button data-copy={CODE} class="copy"><span class="idle">Copy code {CODE}</span><span class="done">Copied ✓</span></button>
+              <button id="redo" class="redo">Start over</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="read" id="read">
+        <header class="sec-head">
+          <h2>Read before you buy</h2>
+          <p class="sec-sub"><em>Reviews &amp; breakdowns,</em> no fluff</p>
+        </header>
+        <div class="reads">
+          <a class="course" href={`${SITE}/2-hour-trading-day`}>
+            <span class="c-k">The course</span>
+            <b>The 2-hour<br />trading day</b>
+            <em>Patrick's whole playbook, from first chart to funded.</em>
+            <span class="c-go">Start the course →</span>
+          </a>
+          {articles.map((a, i) => (
+            <a class="art" href={`${SITE}/articles`}>
+              <span class="a-n">{String(i + 1).padStart(2, "0")}</span>
+              <span class="a-k">{a.kind} · {a.mins} min</span>
+              <b>{a.title}</b>
+              <span class="a-go">Read →</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="foot-top">
+        <nav><a href={`${SITE}/prop-firm-comparison`}>Compare</a><a href={`${SITE}/best-prop-firm-deals`}>Best deals</a><a href={`${SITE}/lessons`}>Lessons</a><a href={`${SITE}/articles`}>Articles</a><a href={`${SITE}/giveaways`}>Giveaways</a><a href={SITE}>Shop</a></nav>
+        <nav><a href={YT}>YouTube</a><a href="https://twitter.com/onlypropfirms">X</a><a href="https://instagram.com/onlypropfirms">Instagram</a></nav>
+      </div>
+      <p class="word" aria-hidden="true">OnlyPropFirms</p>
+      <p class="legal">
+        Trading futures involves substantial risk. Account sizes are program balances and may be simulated. We may earn a commission
+        from partner links. Check pricing and rules at checkout. <span>Design concept v2 · sample data · by Marco Boone</span>
+      </p>
+    </footer>
+
+    <script>
+      import { etNow, onAir, showState, countdown, recommend, wireCopy, toMidnight } from "../scripts/opf";
+      import { shows, money, CODE } from "../data/opf";
+      import type { Style, Priority } from "../scripts/opf";
+
+      wireCopy();
+
+      // countdowns + lineup state
+      function tick() {
+        const t = etNow();
+        const r = toMidnight(t);
+        const txt = [r / 3600, (r % 3600) / 60, r % 60].map((n) => String(Math.floor(n)).padStart(2, "0")).join(":");
+        document.querySelectorAll(".reset").forEach((e) => (e.textContent = txt));
+        const next = onAir(t);
+        shows.forEach((s) => {
+          const li = document.querySelector<HTMLElement>(`.shows [data-show="${s.id}"]`)!;
+          const st = showState(s, t);
+          li.classList.toggle("live", st.live);
+          li.classList.toggle("next", !next.live && next.show.id === s.id);
+          li.querySelector(".state")!.textContent = st.live
+            ? "On air now"
+            : !next.live && next.show.id === s.id
+              ? `Up next · ${countdown(st.until)}`
+              : `in ${countdown(st.until)}`;
+        });
+      }
+      tick();
+      setInterval(tick, 1000);
+
+      // ranked list
+      const rank = document.getElementById("rank")!;
+      const rows = [...rank.children] as HTMLElement[];
+      function order(mode: "cost" | "pay" | "dd") {
+        rank.dataset.mode = mode;
+        const sorted = [...rows].sort((a, b) => {
+          const x = +a.dataset[mode]!, y = +b.dataset[mode]!;
+          return (mode === "dd" ? y - x : x - y) || +a.dataset.cost! - +b.dataset.cost!;
+        });
+        const first = new Map(rows.map((r) => [r, r.getBoundingClientRect().top]));
+        sorted.forEach((r, i) => {
+          r.style.order = String(i);
+          r.querySelector(".pos")!.textContent = `#${i + 1}`;
+        });
+        rows.forEach((r) => {
+          const d = first.get(r)! - r.getBoundingClientRect().top;
+          if (d) r.animate([{ transform: `translateY(${d}px)` }, { transform: "none" }], { duration: 420, easing: "cubic-bezier(.2,.8,.2,1)" });
+        });
+      }
+      order("cost");
+      document.querySelectorAll<HTMLButtonElement>(".chips button").forEach((b) =>
+        b.addEventListener("click", () => {
+          document.querySelectorAll(".chips button").forEach((x) => x.setAttribute("aria-selected", String(x === b)));
+          order(b.dataset.mode as any);
+        }),
+      );
+
+      // quiz
+      const steps = document.querySelectorAll<HTMLFieldSetElement>("#steps fieldset");
+      const result = document.getElementById("result")!;
+      let style: Style = "any";
+      steps.forEach((fs, i) =>
+        fs.querySelectorAll<HTMLButtonElement>("button").forEach((b) =>
+          b.addEventListener("click", () => {
+            fs.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b));
+            if (i === 0) {
+              style = b.dataset.v as Style;
+              steps[1].disabled = false;
+              (steps[1].querySelector("button") as HTMLButtonElement).focus({ preventScroll: true });
+            } else {
+              const p = recommend(style, b.dataset.v as Priority);
+              document.getElementById("r-name")!.textContent = p.firm;
+              document.getElementById("r-spec")!.textContent =
+                `${p.plan} · ${money(p.cost)} to start · ${money(p.dd)} ${p.ddType.toLowerCase()} drawdown · paid in ${p.payoutDays} ${p.payoutDays === 1 ? "day" : "days"} · ${p.off}% off with ${CODE}`;
+              result.hidden = false;
+              result.animate([{ opacity: 0, transform: "translateY(12px) rotate(-1deg)" }, { opacity: 1, transform: "none" }], { duration: 350, easing: "ease-out" });
+            }
+          }),
+        ),
+      );
+      document.getElementById("redo")!.addEventListener("click", () => {
+        result.hidden = true;
+        steps.forEach((fs, i) => {
+          fs.querySelectorAll("button").forEach((x) => x.classList.remove("on"));
+          fs.disabled = i > 0;
+        });
+      });
+    </script>
+
+    <style is:global>
+      :root {
+        --paper: #efe8da;
+        --paper2: #e5dcc8;
+        --ink: #15120f;
+        --red: #ff3d0a;
+        --mute: #6f685b;
+        --cond: "Anybody", "Arial Narrow", sans-serif;
+        --serif: "Instrument Serif", Georgia, serif;
+        --sans: "Instrument Sans", system-ui, sans-serif;
+        --pad: clamp(16px, 4vw, 56px);
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; overflow-x: clip; }
+      body {
+        margin: 0; overflow-x: clip;
+        background: var(--paper);
+        color: var(--ink);
+        font: 400 16px/1.45 var(--sans);
+        -webkit-font-smoothing: antialiased;
+      }
+      /* paper grain */
+      body::before {
+        content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 50; opacity: .35; mix-blend-mode: multiply;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      }
+      ::selection { background: var(--red); color: var(--paper); }
+      a { color: inherit; text-decoration: none; }
+      button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+      :focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+      em { font-family: var(--serif); font-style: italic; font-weight: 400; }
+      [data-copy] .done { display: none; }
+      [data-copy][data-copied] .idle { display: none; }
+      [data-copy][data-copied] .done { display: inline; }
+
+      /* promo + header */
+      .promo {
+        width: 100%; display: flex; justify-content: center; gap: 18px; flex-wrap: wrap;
+        background: var(--ink); color: var(--paper); padding: 9px var(--pad); font-size: 13.5px;
+      }
+      .promo u { text-decoration-color: var(--red); text-decoration-thickness: 2px; text-underline-offset: 3px; font-weight: 700; }
+      .promo-t { color: #a39b8b; }
+      .promo-t b { color: var(--paper); font-weight: 500; font-variant-numeric: tabular-nums; }
+      .promo:hover .idle b { color: var(--red); }
+      .promo[data-copied] { background: var(--red); }
+      .head { display: flex; align-items: center; gap: 24px; padding: 16px var(--pad); position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1.5px solid var(--ink); }
+      .logo span {
+        display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%;
+        background: var(--red); color: var(--paper); font: 900 17px/1 var(--cond); font-stretch: 60%; letter-spacing: .02em;
+        transform: rotate(-12deg); transition: transform .3s;
+      }
+      .logo:hover span { transform: rotate(12deg) scale(1.05); }
+      .nav { display: flex; gap: 26px; margin: 0 auto; font-weight: 500; }
+      .nav a { position: relative; }
+      .nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 2px; background: var(--red); transform: scaleX(0); transform-origin: left; transition: transform .25s; }
+      .nav a:hover::after { transform: scaleX(1); }
+      .head-r { display: flex; align-items: center; gap: 18px; margin-left: auto; }
+      .pill { background: var(--ink); color: var(--paper); padding: 10px 18px; border-radius: 99px; font-weight: 600; font-size: 14.5px; transition: background .2s; }
+      .pill:hover { background: var(--red); }
+      .signin { font-weight: 500; }
+
+      /* hero */
+      .hero { position: relative; padding: 22px var(--pad) 46px; }
+      .hero-meta { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 12.5px; text-transform: uppercase; letter-spacing: .08em; font-weight: 600; border-bottom: 1.5px solid var(--ink); padding-bottom: 12px; }
+      h1 { margin: 18px 0 0; font-family: var(--cond); font-weight: 900; text-transform: uppercase; line-height: .82; letter-spacing: -.015em; display: grid; }
+      h1 span { display: block; font-stretch: 50%; font-size: clamp(84px, 16.5vw, 268px); }
+      h1 .h-b { font-stretch: 150%; font-size: clamp(60px, 13.6vw, 222px); }
+      h1 .h-c { color: var(--red); }
+      h1 i { font-style: normal; color: var(--ink); }
+      h1 .h-c i { color: var(--ink); }
+      .sticker {
+        position: absolute; right: calc(var(--pad) - 6px); top: clamp(80px, 13vw, 210px);
+        width: clamp(130px, 17vw, 240px); aspect-ratio: 1; border-radius: 50%;
+        background: var(--ink); color: var(--paper); display: grid; place-items: center;
+        transform: rotate(-8deg); transition: transform .3s;
+        box-shadow: 0 0 0 6px var(--paper), 0 0 0 7.5px var(--ink);
+      }
+      .sticker svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: spin 18s linear infinite; }
+      .sticker text { font: 700 15.5px var(--sans); letter-spacing: .14em; fill: var(--paper); }
+      .sticker b { font: 900 clamp(44px, 6vw, 84px)/1 var(--cond); font-stretch: 60%; color: var(--red); }
+      .sticker:hover { transform: rotate(4deg) scale(1.04); }
+      .sticker[data-copied] { background: var(--red); }
+      .sticker[data-copied] b { color: var(--paper); }
+      @keyframes spin { to { transform: rotate(360deg); } }
+      .hero-foot { display: grid; gap: 22px; margin-top: 28px; align-items: end; }
+      .lede { margin: 0; font-size: clamp(19px, 1.8vw, 25px); line-height: 1.3; max-width: 30em; }
+      .lede em { color: var(--red); font-size: 1.12em; }
+      .ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+      .btn { padding: 15px 24px; border-radius: 99px; font-weight: 600; border: 1.5px solid var(--ink); transition: transform .2s, background .2s, color .2s; }
+      .btn.red { background: var(--red); border-color: var(--red); color: var(--paper); }
+      .btn.red:hover { background: var(--ink); border-color: var(--ink); transform: rotate(-2deg); }
+      .btn.line:hover { background: var(--ink); color: var(--paper); transform: rotate(2deg); }
+
+      /* tapes */
+      .tapes { position: relative; height: 150px; margin: 10px 0 30px; }
+      .tape { position: absolute; left: -5%; width: 110%; overflow: hidden; padding: 12px 0; }
+      .tape-in { display: flex; width: max-content; animation: tape 40s linear infinite; }
+      .tape span { display: flex; align-items: center; gap: 22px; padding-right: 22px; white-space: nowrap; font: 800 30px/1 var(--cond); font-stretch: 60%; text-transform: uppercase; }
+      .tape i { font-style: normal; font-size: .7em; }
+      .t1 { top: 18px; background: var(--ink); color: var(--paper); transform: rotate(-2.4deg); z-index: 1; }
+      .t1 i { color: var(--red); }
+      .t2 { top: 62px; background: var(--red); color: var(--ink); transform: rotate(2deg); }
+      .t2 .tape-in { animation-direction: reverse; animation-duration: 30s; }
+      @keyframes tape { to { transform: translateX(-50%); } }
+
+      /* section head */
+      .sec-head { display: flex; align-items: end; justify-content: space-between; gap: 6px 24px; flex-wrap: wrap; padding: 0 var(--pad) 18px; border-bottom: 1.5px solid var(--ink); margin-bottom: 28px; }
+      .sec-head h2 { margin: 0; font: 900 clamp(54px, 8.4vw, 128px)/.82 var(--cond); font-stretch: 62%; text-transform: uppercase; letter-spacing: -.01em; }
+      .sec-sub { margin: 0; font-size: 15px; }
+      .sec-sub em { font-size: 1.35em; }
+      .sec-sub b { font-variant-numeric: tabular-nums; font-weight: 600; }
+      .sec-head.inv { border-color: var(--paper); }
+
+      /* drop grid */
+      .drop { padding: 30px 0 70px; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px; padding: 0 var(--pad); }
+      .card {
+        position: relative; display: flex; flex-direction: column; background: var(--paper);
+        border: 1.5px solid var(--ink); border-radius: 18px; padding: 16px 18px 18px;
+        transition: transform .25s cubic-bezier(.2, .8, .2, 1), box-shadow .25s;
+      }
+      .card:hover { transform: translateY(-4px) rotate(var(--r, -1deg)); box-shadow: 6px 8px 0 var(--ink); }
+      .no { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
+      .stamp {
+        position: absolute; top: 12px; right: 12px; background: var(--red); color: var(--paper);
+        font: 800 13px/1 var(--cond); font-stretch: 70%; text-transform: uppercase; letter-spacing: .04em;
+        padding: 7px 10px 6px; border-radius: 99px; transform: rotate(7deg);
+      }
+      .big { display: flex; align-items: flex-start; gap: 4px; margin: 10px 0 8px; font-family: var(--cond); font-weight: 900; line-height: .78; }
+      .big span { font-size: 112px; font-stretch: 50%; letter-spacing: -.02em; }
+      .big small { font-size: 17px; font-stretch: 80%; text-transform: uppercase; line-height: .95; padding-top: 6px; }
+      .card h3 { margin: 0; font: 800 23px/1 var(--cond); font-stretch: 75%; text-transform: uppercase; }
+      .card p { margin: 6px 0 18px; color: var(--mute); font-size: 14.5px; }
+      .card p.big { color: var(--ink); margin: 10px 0 8px; font-size: inherit; }
+      .card-act { margin-top: auto; display: flex; gap: 8px; align-items: center; }
+      .copy { background: var(--ink); color: var(--paper); border-radius: 99px; padding: 10px 16px; font-weight: 600; font-size: 14px; transition: background .2s; }
+      .copy:hover { background: var(--red); }
+      .copy[data-copied] { background: var(--red); }
+      .card-act a { margin-left: auto; font-weight: 600; font-size: 14px; border-bottom: 1.5px solid; }
+      .card-act a:hover { color: var(--red); }
+      .hero-card { grid-column: 1 / -1; background: var(--ink); color: var(--paper); border-color: var(--ink); display: grid; grid-template-columns: 1fr; padding: 22px; }
+      .hero-card .no { color: #a39b8b; }
+      .hero-card p.big { margin: 8px 0 0; color: var(--red); grid-area: big; }
+      .hero-card .no { grid-area: no; }
+      .hero-card { grid-template-areas: "no" "big" "body"; }
+      .hero-card .big span { font-size: clamp(170px, 24vw, 330px); }
+      .hero-card .big small { font-size: clamp(24px, 3vw, 44px); color: var(--paper); padding-top: .4em; }
+      .hero-card .stamp { font-size: 16px; padding: 9px 14px 8px; top: 20px; right: 20px; }
+      .hero-card .card-b { align-self: end; grid-area: body; }
+      .hero-card h3 { font-size: clamp(34px, 4vw, 54px); }
+      .hero-card p { color: #c6bead; font-size: 17px; max-width: 22em; }
+      .hero-card .copy { background: var(--red); padding: 14px 22px; font-size: 16px; }
+      .hero-card .copy:hover { background: var(--paper); color: var(--ink); }
+      .hero-card .card-act a { margin-left: 8px; font-size: 16px; }
+      .hero-card:hover { box-shadow: 6px 8px 0 var(--red); transform: translateY(-4px) rotate(-.5deg); }
+
+      /* lineup */
+      .lineup { background: var(--ink); color: var(--paper); padding: 60px 0 40px; }
+      .shows { list-style: none; margin: 0; padding: 0; }
+      .shows a { display: grid; grid-template-columns: auto 1fr; gap: 4px 22px; padding: 22px var(--pad); border-bottom: 1.5px solid #3a342d; align-items: center; transition: background .2s, color .2s; }
+      .time { font: 900 clamp(48px, 7.4vw, 112px)/.8 var(--cond); font-stretch: 150%; text-transform: uppercase; grid-row: span 2; }
+      .who b { display: block; font: 800 clamp(28px, 3.6vw, 52px)/.95 var(--cond); font-stretch: 55%; text-transform: uppercase; }
+      .who em { font-size: clamp(19px, 1.8vw, 26px); color: #b5ad9c; }
+      .days { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: #a39b8b; font-weight: 600; }
+      .state { grid-column: 2; font-size: 14px; color: #a39b8b; font-variant-numeric: tabular-nums; }
+      .shows a:hover { background: var(--paper); color: var(--ink); }
+      .shows a:hover .who em, .shows a:hover .days, .shows a:hover .state { color: var(--mute); }
+      .shows li.next .state { color: var(--paper); font-weight: 600; }
+      .shows li.live a { background: var(--red); color: var(--ink); }
+      .shows li.live .who em, .shows li.live .days { color: var(--ink); }
+      .shows li.live .state { color: var(--ink); font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
+      .shows li.live .state::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--ink); margin-right: 8px; animation: blink 1s steps(2) infinite; }
+      @keyframes blink { 50% { opacity: .1; } }
+
+      /* ranked */
+      .ranked { padding: 80px 0 60px; }
+      .chips { display: flex; gap: 8px; padding: 0 var(--pad) 22px; flex-wrap: wrap; }
+      .chips button { border: 1.5px solid var(--ink); padding: 9px 18px; border-radius: 99px; font-weight: 600; transition: background .2s, color .2s; }
+      .chips button[aria-selected="true"] { background: var(--ink); color: var(--paper); }
+      .chips button:hover:not([aria-selected="true"]) { background: var(--paper2); }
+      .rank { list-style: none; margin: 0; padding: 0 var(--pad); display: flex; flex-direction: column; }
+      .rank li { display: grid; grid-template-columns: 64px 1fr auto; grid-template-areas: "pos nm key" "pos specs specs"; gap: 6px 16px; padding: 18px 0; border-bottom: 1.5px solid var(--ink); align-items: center; background: var(--paper); }
+      .pos { grid-area: pos; font: 900 44px/1 var(--cond); font-stretch: 60%; color: var(--mute); align-self: start; }
+      .rank li[style*="order: 0"] .pos { color: var(--red); }
+      .nm { grid-area: nm; }
+      .nm b { display: block; font: 800 clamp(26px, 3.2vw, 44px)/.95 var(--cond); font-stretch: 60%; text-transform: uppercase; }
+      .nm em { font-size: 19px; color: var(--mute); }
+      .key { grid-area: key; font: 900 clamp(42px, 6vw, 84px)/.85 var(--cond); font-stretch: 55%; text-align: right; }
+      .key small { font-size: .32em; font-stretch: 80%; margin-left: 4px; text-transform: uppercase; }
+      .key > span { display: none; }
+      [data-mode="cost"] .k-cost, [data-mode="pay"] .k-pay, [data-mode="dd"] .k-dd { display: inline; }
+      .specs { grid-area: specs; display: flex; flex-wrap: wrap; gap: 6px; }
+      .specs span { font-size: 13px; border: 1px solid #bdb29d; border-radius: 99px; padding: 3px 10px; }
+      .specs .off { background: var(--red); border-color: var(--red); color: var(--paper); font-weight: 600; }
+      .fine { padding: 14px var(--pad) 0; margin: 0; color: var(--mute); font-size: 13.5px; }
+
+      /* quiz */
+      .quiz { padding: 0 var(--pad) 80px; }
+      .quiz-in { background: var(--red); color: var(--ink); border-radius: 28px; padding: clamp(26px, 5vw, 64px); position: relative; overflow: hidden; }
+      .quiz-in::after {
+        content: "?"; position: absolute; right: -2%; top: 50%; transform: translateY(-50%) rotate(10deg); pointer-events: none;
+        font: 900 clamp(300px, 46vw, 720px)/.8 var(--cond); font-stretch: 60%; color: transparent; -webkit-text-stroke: 2px var(--ink); opacity: .9;
+      }
+      .quiz-in > * { position: relative; z-index: 1; }
+      .q-k { margin: 0; font-size: 12.5px; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; }
+      .quiz h2 { margin: 12px 0 6px; font: 900 clamp(56px, 9vw, 140px)/.82 var(--cond); font-stretch: 62%; text-transform: uppercase; }
+      .quiz h2 i { font-style: normal; color: var(--paper); }
+      .q-sub { margin: 0 0 30px; font-size: clamp(22px, 2.2vw, 30px); }
+      .steps { display: grid; gap: 26px; }
+      fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; transition: opacity .25s; }
+      fieldset:disabled { opacity: .35; }
+      legend { width: 100%; padding: 0; margin-bottom: 10px; font-weight: 700; font-size: 17px; }
+      legend span { font: 900 17px var(--cond); font-stretch: 60%; margin-right: 8px; }
+      fieldset button { border: 1.5px solid var(--ink); border-radius: 99px; padding: 12px 20px; font-weight: 600; font-size: 15.5px; transition: background .2s, color .2s, transform .2s; }
+      fieldset:not(:disabled) button:hover { background: var(--ink); color: var(--paper); transform: rotate(-2deg); }
+      fieldset button.on { background: var(--ink); color: var(--paper); }
+      fieldset:disabled button { cursor: default; }
+      .result { margin-top: 34px; background: var(--ink); color: var(--paper); border-radius: 20px; padding: 26px; max-width: 760px; }
+      .r-k { margin: 0; font-size: 12.5px; letter-spacing: .1em; text-transform: uppercase; color: #a39b8b; font-weight: 700; }
+      .r-name { margin: 6px 0; font: 900 clamp(48px, 6.4vw, 96px)/.85 var(--cond); font-stretch: 55%; text-transform: uppercase; color: var(--red); }
+      .r-spec { margin: 0 0 20px; color: #d3cbba; }
+      .r-act { display: flex; gap: 10px; flex-wrap: wrap; }
+      .result .copy { background: var(--red); color: var(--ink); padding: 12px 20px; }
+      .result .copy:hover { background: var(--paper); }
+      .redo { border: 1.5px solid #5a5248; border-radius: 99px; padding: 12px 20px; font-weight: 600; }
+      .redo:hover { border-color: var(--paper); }
+
+      /* read */
+      .read { padding: 0 0 70px; }
+      .reads { display: grid; grid-template-columns: 1fr; gap: 18px; padding: 0 var(--pad); }
+      .course, .art { border: 1.5px solid var(--ink); border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 10px; min-height: 260px; transition: transform .25s, box-shadow .25s; }
+      .course { background: var(--ink); color: var(--paper); }
+      .c-k, .a-k { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; color: #a39b8b; }
+      .a-k { color: var(--mute); }
+      .course b { font: 900 clamp(46px, 5vw, 74px)/.85 var(--cond); font-stretch: 62%; text-transform: uppercase; }
+      .course em { font-size: 21px; color: #c6bead; }
+      .c-go, .a-go { margin-top: auto; font-weight: 600; }
+      .c-go { color: var(--red); }
+      .a-n { font: 900 64px/.8 var(--cond); font-stretch: 50%; color: var(--red); }
+      .art b { font: 400 30px/1.05 var(--serif); }
+      .course:hover, .art:hover { transform: translateY(-4px) rotate(-.6deg); box-shadow: 6px 8px 0 var(--red); }
+
+      /* footer */
+      .foot { background: var(--ink); color: var(--paper); padding: 44px var(--pad) 28px; overflow: hidden; }
+      .foot-top { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+      .foot nav { display: flex; gap: 8px 22px; flex-wrap: wrap; font-weight: 500; }
+      .foot nav a:hover { color: var(--red); }
+      .word { margin: 36px 0 18px; font: 900 13.4vw/.8 var(--cond); font-stretch: 50%; text-transform: uppercase; color: var(--red); letter-spacing: -.01em; white-space: nowrap; }
+      .legal { margin: 0; font-size: 13px; color: #a39b8b; max-width: 64em; }
+      .legal span { display: block; margin-top: 8px; color: #6f685b; }
+
+      @media (min-width: 760px) {
+        .hero-foot { grid-template-columns: 1.3fr auto; }
+        .reads { grid-template-columns: 1.3fr 1fr 1fr 1fr; }
+        .hero-card { grid-template-columns: 1fr auto; grid-template-areas: "no no" "body big"; column-gap: 24px; grid-column: span 2; grid-row: span 2; }
+        .hero-card p.big { align-self: end; justify-self: end; }
+        .shows a { grid-template-columns: clamp(250px, 30vw, 460px) 1fr auto; }
+        .days { grid-row: 1; grid-column: 3; text-align: right; }
+        .state { grid-column: 3; text-align: right; }
+        .rank li { grid-template-columns: 90px 1fr auto; }
+        .pos { font-size: 64px; }
+      }
+      @media (min-width: 1100px) {
+        .hero-card { grid-column: span 3; }
+      }
+      @media (max-width: 880px) {
+        .nav, .signin { display: none; }
+        .sticker { top: auto; bottom: 200px; }
+      }
+      @media (max-width: 560px) {
+        .quiz-in::after { display: none; }
+        .hero-foot { position: relative; }
+        .sticker { width: 112px; top: auto; bottom: 34px; right: 14px; }
+        .sticker text { font-size: 17px; }
+        .hero-card .big span { font-size: 46vw; }
+        .tape span { font-size: 24px; }
+        .tapes { height: 124px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation: none !important; transition: none !important; }
+      }
+    </style>
+  </body>
+</html>

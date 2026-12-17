@@ -1,0 +1,46 @@
+---
+// Brutalist collectible deal card for the v4 OnlyPropFirms concept. Click flips it to the code.
+import { CODE, dealUrl, type Deal } from "../../data/opf";
+
+interface Props {
+  deal: Deal;
+  n: number;
+  total: number;
+}
+const { deal, n, total } = Astro.props;
+const rarity = deal.off >= 80 ? "legendary" : deal.off >= 50 ? "epic" : deal.off >= 35 ? "rare" : "common";
+const filled = Math.round(deal.off / 10);
+const serial = `OPF-${String(n).padStart(3, "0")}-${deal.tick}`;
+// barcode from the serial: deterministic bar widths
+const bars = [...serial].flatMap((ch) => [(ch.charCodeAt(0) % 3) + 1, (ch.charCodeAt(0) % 2) + 1]);
+---
+
+<div class="tc" data-rarity={rarity}>
+  <button class="tc-in" aria-label={`${deal.firm}: ${deal.off}% off. Flip to reveal the code`}>
+    <span class="tc-face tc-front">
+      <span class="tc-band"><b>{rarity}</b><span>{String(n).padStart(2, "0")}/{total}</span></span>
+      <span class="tc-art">
+        <span class="tc-tick">{deal.tick}</span>
+        {deal.tag && <span class="tc-tag">{deal.tag}</span>}
+        <span class="tc-off">−{deal.off}<small>%</small></span>
+      </span>
+      <span class="tc-name">{deal.firm}</span>
+      <span class="tc-row"><i>DISC</i><span class="tc-bar">{"█".repeat(filled)}<span>{"░".repeat(10 - filled)}</span></span><b>{deal.off}</b></span>
+      <span class="tc-row tc-perkrow"><i>PERK</i><span class="tc-perk">{deal.note}</span></span>
+      <span class="tc-foot">
+        <span class="tc-bc" aria-hidden="true">{bars.map((w, i) => <i style={`width:${w}px;${i % 2 ? "background:transparent" : ""}`} />)}</span>
+        <span>{serial}</span>
+      </span>
+    </span>
+    <span class="tc-face tc-back" aria-hidden="true">
+      <span class="tc-k">// code</span>
+      <span class="tc-code">{CODE}</span>
+      <span class="tc-k">−{deal.off}% · {deal.firm}</span>
+      <span class="tc-k dim">tap to flip back</span>
+    </span>
+  </button>
+  <div class="tc-act">
+    <button data-copy={CODE}><span class="idle">Copy <b>{CODE}</b></span><span class="done">Copied ✓</span></button>
+    <a href={dealUrl(deal.slug)}>Claim ↗</a>
+  </div>
+</div>

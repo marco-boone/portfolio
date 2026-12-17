@@ -1,0 +1,39 @@
+---
+// Collectible deal card for the v3 OnlyPropFirms concept. Click flips it to reveal the code.
+import { CODE, dealUrl, type Deal } from "../../data/opf";
+
+interface Props {
+  deal: Deal;
+  n: number;
+  total: number;
+  class?: string;
+}
+const { deal, n, total, class: cls = "" } = Astro.props;
+const rarity = deal.off >= 80 ? "legendary" : deal.off >= 50 ? "epic" : deal.off >= 35 ? "rare" : "common";
+---
+
+<div class={`pc ${cls}`} data-rarity={rarity}>
+  <button class="pc-in" aria-label={`${deal.firm}: ${deal.off}% off. Flip to reveal the code`}>
+    <span class="pc-face pc-front">
+      <span class="pc-top"><span class="pc-rar">{rarity}</span><span class="pc-n">#{String(n).padStart(2, "0")}/{total}</span></span>
+      <span class="pc-art">
+        <span class="pc-tick">{deal.tick}</span>
+        <span class="pc-off">{deal.off}<small>%</small></span>
+        <span class="pc-holo" />
+      </span>
+      <span class="pc-name">{deal.firm}</span>
+      <span class="pc-stat"><span>Discount</span><span class="pc-bar"><i style={`width:${deal.off}%`} /></span><b>{deal.off}</b></span>
+      <span class="pc-perk">{deal.note}</span>
+      <span class="pc-flip">tap to flip ↻</span>
+    </span>
+    <span class="pc-face pc-back" aria-hidden="true">
+      <span class="pc-k">your code</span>
+      <span class="pc-code">{CODE}</span>
+      <span class="pc-k">{deal.off}% off {deal.firm}</span>
+    </span>
+  </button>
+  <div class="pc-act">
+    <button class="pc-copy" data-copy={CODE}><span class="idle">Copy {CODE}</span><span class="done">Copied!</span></button>
+    <a href={dealUrl(deal.slug)} class="pc-claim">Claim ↗</a>
+  </div>
+</div>
